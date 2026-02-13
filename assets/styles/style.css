@@ -7,6 +7,52 @@ html,
 body {
     height: 100%;
     margin: 0;
+    background-color: #343434 !important;
+    color: #f8f9faff !important;
+    display: flex;
+    flex-direction: column;
+}
+
+#main-wrapper {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+#app-content {
+    flex: 1;
+    width: 100%;
+}
+
+.bg-dark-custom {
+    background-color: #1e1e1e !important;
+}
+
+.border-dark-custom {
+    border-color: #333 !important;
+}
+
+/* Adjust Bootstrap cards/alerts for dark mode */
+.card,
+.list-group-item,
+.alert {
+    background-color: #1e1e1e;
+    color: #f8f9fa;
+    border-color: #333;
+}
+
+.form-select,
+.form-control {
+    background-color: #2b2b2b;
+    color: #f8f9fa;
+    border-color: #444;
+}
+
+.form-select:focus,
+.form-control:focus {
+    background-color: #333;
+    color: #fff;
+    border-color: #0d6efd;
 }
 
 .home-hero {
@@ -15,6 +61,7 @@ body {
     align-items: center;
     padding: 2rem 1rem;
     min-height: 40vh;
+    background-color: #343434;
 }
 
 .home-hero .hero-image {
@@ -53,4 +100,12 @@ body {
         max-width: 90%;
         max-height: calc(70vh - 3rem);
     }
+}
+
+#prediction-feedback {
+    color: #fff;
+}
+
+.details.small.text-muted {
+    color: #fff !important;
 }

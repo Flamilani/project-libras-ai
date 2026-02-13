@@ -13,40 +13,52 @@ export class AppMenu extends HTMLElement {
         // this.highlightActiveLink(); // connectedCallback calls it already
     }
 
+    render() {
+        this.innerHTML = `
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+            <div class="container-fluid">
+                <a class="navbar-brand text-wrap" href="#home">
+                    Sistema educacional de correção de Libras baseado em IA explicável (XAI)
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="#home">Início</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#teste-tm">Teste TM</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#reconhecer-sinal">Capturar Sinal</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#gravar-sinal">Gravar Sinal</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+        `;
+    }
+
     highlightActiveLink() {
         let path = window.location.hash.slice(1) || 'home';
-        // Normalize
         if (path === '' || path === '/') path = 'home';
 
-        const links = this.querySelectorAll('a');
+        const links = this.querySelectorAll('.nav-link');
 
         links.forEach(link => {
             const href = link.getAttribute('href').replace('#', '');
 
             if (href === path) {
-                link.parentElement.classList.add('active');
+                link.classList.add('active');
             } else {
-                link.parentElement.classList.remove('active');
+                link.classList.remove('active');
             }
         });
-    }
-
-    render() {
-        this.innerHTML = `
-        <div class="navbar bg-base-100">
-  <div class="flex-1">
-    <a class="btn btn-ghost text-xl" routerLink="/">Sistema educacional de correção de Libras baseado em IA explicável
-      (XAI)</a>
-  </div>
-  <div class="flex-none">
-    <ul class="menu menu-horizontal px-1">
-      <li><a href="#teste-tm" data-link>Teste TM</a></li>
-      <li><a href="#reconhecer-sinal" data-link>Capturar Sinal</a></li>
-      <li><a href="#gravar-sinal" data-link>Gravar Sinal</a></li>
-    </ul>
-  </div>
-</div>
-        `;
     }
 }
 

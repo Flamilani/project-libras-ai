@@ -9,12 +9,12 @@ export class AppFooter extends HTMLElement {
 
   render() {
     this.innerHTML = `
-       <footer class="footer footer-center bg-base-300 text-base-content p-4">
-  <aside>
-    <p>Copyright © 2026 - desenvolvido por Flavio Milani</p>
-  </aside>
-</footer>
-        `;
+    <footer class="bg-dark text-white text-center p-3 mt-auto">
+      <div class="container">
+        <p class="mb-0">Copyright &copy; 2026 - desenvolvido por Flavio Milani</p>
+      </div>
+    </footer>
+    `;
   }
 }
 
