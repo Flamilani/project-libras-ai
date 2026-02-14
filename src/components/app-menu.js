@@ -29,13 +29,13 @@ export class AppMenu extends HTMLElement {
                             <a class="nav-link" href="#home">Início</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="#teste-tm">Teste TM</a>
-                        </li>
-                        <li class="nav-item">
                             <a class="nav-link" href="#reconhecer-sinal">Capturar Sinal</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="#gravar-sinal">Gravar Sinal</a>
+                            <a class="nav-link" href="#gravar-sinal">Gravar</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#reconhecer-tm">Reconhecer</a>
                         </li>
                     </ul>
                 </div>

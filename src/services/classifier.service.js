@@ -68,9 +68,9 @@ export class ClassifierService {
         this.pronto = false;
 
         try {
-            if (url.includes('tm-image')) {
-                const modelURL = url + 'model.json';
-                const metadataURL = url + 'metadata.json';
+            if (url.includes('tm-image') || url.includes('tm-models')) {
+                const modelURL = url.endsWith('/') ? url + 'model.json' : url + '/model.json';
+                const metadataURL = url.endsWith('/') ? url + 'metadata.json' : url + '/metadata.json';
                 this.tmModel = await window.tmImage.load(modelURL, metadataURL);
                 this.mode = 'tm-image';
                 this.pronto = true;

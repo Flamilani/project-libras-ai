@@ -4,13 +4,14 @@ import './components/app-footer.js';
 import { HomePage } from './pages/page-home.js';
 import { ReconhecerSinalPage } from './pages/page-capture.js';
 import { TmCapturePage } from './pages/page-tm-capture.js';
+import { RecorderPage } from './pages/page-recorder.js';
 
 const routes = {
     'home': HomePage,
     '': HomePage,
     'reconhecer-sinal': ReconhecerSinalPage,
-    'teste-tm': TmCapturePage,
-    'gravar-sinal': async () => '<h1>Gravar Sinal - Em breve</h1>',
+    'reconhecer-tm': TmCapturePage,
+    'gravar-sinal': RecorderPage,
     // Add 404
     404: async () => '<h1>404 - Page Not Found</h1>'
 };
@@ -23,7 +24,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const pageOrder = [
             'home',
             'reconhecer-sinal',
-            'teste-tm'
+            'reconhecer-tm'
         ];
 
         let currentPath = window.location.hash.slice(1) || 'home';
